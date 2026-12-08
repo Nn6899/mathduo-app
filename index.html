@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATHDUO — Trợ lý Dạy Toán THPT bằng Tiếng Anh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-brand">
+        <div class="brand-logo">M</div>
+        <div class="brand-text">
+          <div class="brand-title">MATHDUO</div>
+          <div class="brand-sub">Toán THPT Song ngữ</div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-badge">
+          <div class="badge-title">Teach Math in English</div>
+          <div class="badge-sub">GDPT 2018 • Lớp 10, 11, 12</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header" role="banner">
+        <div class="header-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" aria-label="Mở menu">☰</button>
+          <div id="header-icon" class="header-icon">🏠</div>
+          <div>
+            <h1 id="header-title" class="header-title">Trang chủ</h1>
+            <p id="header-subtitle" class="header-subtitle">Learn Math – Speak English</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <a href="#/settings" class="status-pill" id="connection-status-pill" title="Cấu hình AI & Kết nối">
+            <span class="dot dot-emerald"></span>
+            <span id="connection-status-text">Sẵn sàng</span>
+          </a>
+          <button id="theme-toggle-btn" class="btn btn-ghost btn-sm" title="Chuyển giao diện Sáng / Tối">
+            <span id="theme-icon">☀️</span>
+          </button>
+          <button id="profile-btn" class="btn btn-ghost btn-sm" title="Tài khoản và tên hiển thị">
+            <span>👤</span>
+            <span id="header-user-name">Thầy/Cô</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global TTS Bar (injected when route uses voice) -->
+      <div id="global-tts-bar" class="global-tts-bar hidden"></div>
+
+      <!-- Dynamic Route View -->
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Hồ sơ Giáo viên</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Tên hiển thị</label>
+        <input id="modal-teacher-name" class="input" type="text" placeholder="VD: Thầy Nam / Cô Lan" />
+        <label class="field-label">Chế độ lưu trữ</label>
+        <p class="muted-text">Dữ liệu giáo án, từ điển cá nhân và tiến độ học tập được lưu tự động trên trình duyệt (LocalStorage) và có thể xuất/nhập JSON chia sẻ cho Tổ chuyên môn.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost modal-close">Đóng</button>
+        <button id="modal-save-profile" class="btn btn-primary">Lưu tên hiển thị</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
